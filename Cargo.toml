@@ -1,0 +1,48 @@
+[package]
+name = "codex-app-server-client"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Typed client for the OpenAI Codex app-server JSON-RPC protocol (stdio, no async)"
+license = "MIT"
+repository = "https://github.com/rishabh/codex-app-server-client"
+keywords = ["codex", "openai", "json-rpc", "app-server", "agent"]
+categories = ["api-bindings", "command-line-utilities"]
+readme = "README.md"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+# Nothing extra: integration tests use the library + std only.
+
+[features]
+default = []
+# Exposes the in-memory MockTransport used by the crate's own unit tests so
+# downstream code can build similar tests without depending on a real codex
+# binary. Not stable API.
+_mock = []
+
+[[example]]
+name = "basic"
+path = "examples/basic.rs"
+
+[lints.rust]
+unsafe_code = "deny"
+# Many protocol structs faithfully mirror the wire format; documenting every
+# field would bloat the source and add little. Pub types are documented; field
+# docs are added where non-obvious.
+missing_docs = "allow"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Allow some pedantic lints that fire excessively in protocol code.
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+return_self_not_must_use = "allow"
+similar_names = "allow"
+too_many_lines = "allow"
